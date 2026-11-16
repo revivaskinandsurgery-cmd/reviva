@@ -123,7 +123,7 @@ export async function POST(req: NextRequest) {
       'Message:',
       doc.message ?? '(none)',
     ].filter((l) => l !== null).join('\n');
-    await fetch('https://api.resend.com/emails', {
+    const sent = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -133,6 +133,10 @@ export async function POST(req: NextRequest) {
         text: body,
       }),
     }).catch((e) => console.error('Enquiry email failed', e));
+    // Resend answers 4xx (e.g. 403 when the sender is not verified or the recipient is not allowed): say so in the logs.
+    if (sent && !sent.ok) console.error('Enquiry email rejected by Resend', sent.status, await sent.text().catch(() => ''));
+  } else {
+    console.warn('Enquiry saved in Sanity but not emailed: set RESEND_API_KEY and LEAD_EMAIL in Vercel.');
   }
 
   return respond(true, 'Thank you! We will call you shortly.');

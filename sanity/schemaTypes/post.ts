@@ -69,6 +69,13 @@ export const post = defineType({
       type: 'richText',
       group: 'content',
       description: 'Write or paste the article here. The first paragraph is shown in the "Quick answer" box.',
+      // Only needs something in it: any text, or a picture / table.
+      validation: (r) =>
+        r.custom(
+          unlessHidden((v: { _type: string; children?: { text?: string }[] }[] | undefined) =>
+            (v ?? []).some((b) => b._type !== 'block' || b.children?.some((c) => c.text?.trim())) ? true : 'Please write the article.',
+          ),
+        ),
     }),
     defineField({
       name: 'faqs',

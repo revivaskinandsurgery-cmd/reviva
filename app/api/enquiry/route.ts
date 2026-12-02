@@ -109,6 +109,7 @@ export async function POST(req: NextRequest) {
 
   if (spamReason) return respond(true, 'Thank you! We will call you shortly.');
 
+  // Email copy of the enquiry (needs RESEND_API_KEY and LEAD_EMAIL in Vercel; changing them needs a redeploy).
   const to = process.env.LEAD_EMAIL;
   if (to && process.env.RESEND_API_KEY) {
     const body = [

@@ -68,9 +68,7 @@ export const post = defineType({
       title: 'Article',
       type: 'richText',
       group: 'content',
-      description:
-        'Open with a 2–3 sentence direct answer (it is shown in the "Quick answer" box). Use Heading 2 for sections (they build the "On this page" list), Heading 3 for sub-sections. The "+" menu adds pictures, tables and FAQ questions.',
-      validation: (r) => r.custom(unlessHidden((v) => (v && v.length >= 3 ? true : 'The article is empty or too short.'))),
+      description: 'Write or paste the article here. The first paragraph is shown in the "Quick answer" box.',
     }),
     defineField({
       name: 'faqs',

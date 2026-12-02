@@ -31,7 +31,7 @@ export const post = defineType({
       type: 'string',
       group: 'content',
       description: 'The big heading of the article. Start with the main search phrase, e.g. "Acne Treatment in Noida: …".',
-      validation: (r) => r.required().max(110).warning('Long titles are cut off on the blog page (best: under 80 characters).'),
+      validation: (r) => r.required(),
     }),
     // Old topic labels from the WordPress import: not used any more (articles choose their pages), kept only so existing data stays valid.
     defineField({ name: 'categories', type: 'array', hidden: true, of: [defineArrayMember({ type: 'reference', to: [{ type: 'postCategory' }] })] }),
@@ -50,9 +50,7 @@ export const post = defineType({
       title: 'Cover picture',
       type: 'picture',
       group: 'content',
-      description: 'Shown on the blog page and at the top of the article. Best size 1200 × 675. Describe it in "Alt text".',
-      validation: (r) =>
-        r.custom(unlessHidden((v) => (v?.image?.asset ? (v.alt?.trim() ? true : 'Describe the picture in "Alt text" (needed for Google and screen readers).') : 'Add a cover picture.'))),
+      description: 'Optional. Shown on the blog page and at the top of the article. Best size 1200 × 675. "Alt text" describes the picture; if you leave it empty the post title is used.',
     }),
     defineField({
       name: 'excerpt',
@@ -60,8 +58,8 @@ export const post = defineType({
       type: 'text',
       rows: 3,
       group: 'content',
-      description: '1–2 sentences, 80–250 characters. Also used as the Google description if you leave that empty.',
-      validation: (r) => r.custom(unlessHidden((v) => (!v || v.trim().length < 80 ? 'Write a summary of at least 80 characters.' : v.length > 300 ? 'Keep the summary under 300 characters.' : true))),
+      description: 'A line or two about the article. Also used as the Google description if you leave that empty.',
+      validation: (r) => r.custom(unlessHidden((v) => (v?.trim() ? true : 'Please write a short summary.'))),
     }),
     defineField({
       name: 'body',

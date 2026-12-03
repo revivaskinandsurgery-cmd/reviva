@@ -114,7 +114,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[[.
       blogPosting(s, site, {
         url,
         title: page.title,
-        description: page.metaDescription || page.excerpt,
+        description: tidyDescription(page.metaDescription || page.excerpt),
         image: absoluteImage(page.shareImage, site) ?? absoluteImage(page.cover, site),
         published: page.publishedAt,
         modified: page._updatedAt,

@@ -29,7 +29,8 @@ export function siteGraph(s: SiteSettings, site: string, logo?: string): Json[] 
     '@id': clinicId(site, l.name),
     name: `${s.clinicName} – ${l.name}`,
     alternateName: s.clinicName,
-    url: site + '/',
+    // Each clinic points at its own page (/noida, /ghaziabad), not the home page.
+    url: `${site}/${l.name.toLowerCase()}`,
     logo,
     image: logo,
     telephone: l.phoneTel,

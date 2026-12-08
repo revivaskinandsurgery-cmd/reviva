@@ -16,6 +16,8 @@ export const plainText = (blocks?: RichValue) =>
 
 /** The doctor, named exactly as on the site (Site Settings and the pages use this name only). */
 export const DOCTOR_NAME = 'Dr. Aarushi Kaushik Tyagi';
+/** The shorter form people also search for. Not shown on the pages, only given to Google as another name of the same doctor. */
+export const DOCTOR_ALT_NAME = 'Dr. Aarushi Tyagi';
 export const doctorId = (site: string) => `${site}/#dr-aarushi-tyagi`;
 
 export const clinicId = (site: string, name: string) => `${site}/#${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -65,6 +67,7 @@ export function siteGraph(s: SiteSettings, site: string, logo?: string): Json[] 
     '@type': 'Physician',
     '@id': doctorId(site),
     name: DOCTOR_NAME,
+    alternateName: DOCTOR_ALT_NAME,
     medicalSpecialty: 'Dermatology',
     url: site + '/about',
     worksFor: s.locations.map((l) => ({ '@id': clinicId(site, l.name) })),

@@ -255,3 +255,14 @@
     right: 16px;
   }
 }
+
+/* Patient photos stay blurred until the visitor presses "View". */
+.rv-gallery__card { position: relative; }
+.rv-gallery__card.is-blurred { cursor: pointer; }
+.rv-gallery__card.is-blurred img { filter: blur(16px); transform: scale(1.06); }
+.rv-gallery__card .rv-view {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
+  padding: 10px 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,.75);
+  background: rgba(35,26,21,.78); color: #fff; font: 600 13px/1 inherit; letter-spacing: .14em; text-transform: uppercase;
+}
+.rv-gallery__card.is-blurred:hover .rv-view { background: rgba(35,26,21,.92); }

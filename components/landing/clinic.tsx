@@ -335,8 +335,9 @@ function Results({ b }: { b: ClinicResults }) {
       <SectionHead h={b} />
       <div className="ba-grid">
         {(b.images ?? []).map((p) => (
-          <div className="ba-card" key={p._key}>
+          <div className="ba-card rv-private" key={p._key}>
             <Img p={p} loading="lazy" />
+            <button type="button" className="rv-view" aria-label="View this patient photo (blurred for privacy)">View</button>
           </div>
         ))}
       </div>

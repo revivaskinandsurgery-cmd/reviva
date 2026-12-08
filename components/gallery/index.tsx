@@ -34,6 +34,8 @@ export function GalleryFilterBar({ links }: { links: Link[] }) {
 
 export function GalleryPhotos({ photos }: { photos: Photo[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  // Patient photos stay blurred until the visitor chooses to view them.
+  const [seen, setSeen] = useState<Set<number>>(new Set());
   const touch = useRef<number | null>(null);
   const go = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length]);
 
@@ -55,13 +57,19 @@ export function GalleryPhotos({ photos }: { photos: Photo[] }) {
   return (
     <section className="rv-gallery">
       <p className="rv-gallery__count">
-        {photos.length} {photos.length === 1 ? 'transformation' : 'transformations'} · tap a photo to enlarge
+        {photos.length} {photos.length === 1 ? 'transformation' : 'transformations'} · blurred to protect patient privacy, press View to see one
       </p>
       <ul className="rv-gallery__grid">
         {photos.map((p, i) => (
           <li key={p.key}>
-            <button type="button" className="rv-gallery__card" onClick={() => setOpen(i)} aria-label={`Enlarge result ${i + 1} of ${photos.length}`}>
+            <button
+              type="button"
+              className={`rv-gallery__card${seen.has(i) ? '' : ' is-blurred'}`}
+              onClick={() => (seen.has(i) ? setOpen(i) : setSeen((s) => new Set(s).add(i)))}
+              aria-label={seen.has(i) ? `Enlarge result ${i + 1} of ${photos.length}` : `View result ${i + 1} of ${photos.length} (blurred for patient privacy)`}
+            >
               <img src={p.src} alt={p.alt || `Before and after result ${i + 1}`} width={p.width} height={p.height} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+              {seen.has(i) ? null : <span className="rv-view" aria-hidden="true">View</span>}
             </button>
           </li>
         ))}

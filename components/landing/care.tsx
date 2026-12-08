@@ -273,8 +273,9 @@ export function CareTestimonialsBlock({ b }: { b: CareTestimonials }) {
               <div className="owl-carousel owl-theme" id="beforeAfterCarousel">
                 {(b.images ?? []).map((p) => (
                   <div className="item" key={p._key}>
-                    <div className="testimonial-slide">
+                    <div className="testimonial-slide rv-private">
                       <Img p={p} />
+                      <button type="button" className="rv-view" aria-label="View this patient photo (blurred for privacy)">View</button>
                     </div>
                   </div>
                 ))}

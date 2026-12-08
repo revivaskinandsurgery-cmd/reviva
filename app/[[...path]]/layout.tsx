@@ -4,7 +4,6 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SiteScript } from '@/components/SiteScript';
-import { PrivacyReveal } from '@/components/PrivacyReveal';
 import { getDoc, getRedirect, getSettings, toUrlPath } from '@/lib/content';
 import { absoluteImage } from '@/lib/image';
 import { blogPosting, breadcrumbs, faqPage, medicalWebPage, plainText, service, siteGraph, siteNavigation, tidyDescription, usableAlt } from '@/lib/seo';
@@ -156,7 +155,6 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[[.
         {children}
         <Footer s={s} />
         <SiteScript src={`/assets/js/custom.js?v=${SCRIPT_VERSION}`} />
-        <PrivacyReveal />
         {s.gaId ? (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${s.gaId}`} strategy="afterInteractive" />

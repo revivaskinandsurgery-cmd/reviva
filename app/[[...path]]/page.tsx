@@ -53,7 +53,7 @@ export default async function SitePage({ params }: PageProps<'/[[...path]]'>) {
   return (
     <div id="main" tabIndex={-1}>
       <div className="rv-scrim"></div>
-      <Blocks blocks={doc.blocks} data={{ posts, pageId: doc._id }} />
+      <Blocks blocks={doc.blocks} data={{ posts, pageId: doc._id, whatsappUrl: settings.whatsappUrl }} />
       {place ? <LocationDetails l={place} clinicName={settings.clinicName} /> : null}
       {attached ? <RelatedPosts b={{ _type: 'relatedPosts', _key: 'auto', heading: 'Related articles' }} posts={posts} pageId={doc._id} /> : null}
       {doc.whatsapp !== false ? <WhatsAppButton href={place ? `https://wa.me/${place.phoneTel.replace(/\D/g, '')}` : settings.whatsappUrl} /> : null}

@@ -5,7 +5,7 @@ import { PostGrid, RelatedPosts, type PostCard } from '@/components/blog';
 /* Page builder: one component per section type. Pages are an ordered list
    of these blocks, edited as sections in the Studio. */
 
-export type BlockData = { posts: PostCard[]; pageId?: string };
+export type BlockData = { posts: PostCard[]; pageId?: string; whatsappUrl?: string };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const COMPONENTS: Record<string, (props: { b: any; data: BlockData }) => React.ReactNode> = {

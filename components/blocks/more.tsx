@@ -1,5 +1,6 @@
 import { GalleryFilters, GalleryGrid, LegalContent, LegalHero, PageHero } from './pages';
 import { Article } from './article';
+import type { BlockData } from './index';
 import { ContactSection } from './contact';
 import { ClinicGallery, ClinicIntro, HomeHero, LinkGroups, Reviews, SignatureTreatments, TreatmentCards } from './places';
 
@@ -7,7 +8,7 @@ import { ClinicGallery, ClinicIntro, HomeHero, LinkGroups, Reviews, SignatureTre
    articles...). Registered into the page builder by components/blocks. */
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const BLOCKS_MORE: Record<string, (props: { b: any }) => React.ReactNode> = {
+export const BLOCKS_MORE: Record<string, (props: { b: any; data: BlockData }) => React.ReactNode> = {
   pageHero: PageHero,
   legalHero: LegalHero,
   legalContent: LegalContent,

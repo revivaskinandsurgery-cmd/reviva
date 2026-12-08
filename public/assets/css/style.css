@@ -7645,15 +7645,13 @@ body{
     }
 }
 
-/* Patient photos stay blurred until the visitor presses "View". */
+/* Patient photos stay blurred; "View" opens WhatsApp with a ready-made message. */
 .rv-private { position: relative; overflow: hidden; }
-.rv-private img { filter: blur(16px); transform: scale(1.08); transition: filter .3s ease, transform .3s ease; }
-.rv-private.is-open img { filter: none; transform: none; }
+.rv-private img { filter: blur(16px); transform: scale(1.08); }
 .rv-view {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
   padding: 10px 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,.75);
   background: rgba(35,26,21,.78); color: #fff; font: 600 13px/1 inherit; letter-spacing: .14em;
-  text-transform: uppercase; cursor: pointer; pointer-events: auto;
+  text-transform: uppercase; cursor: pointer; text-decoration: none;
 }
-.rv-view:hover { background: rgba(35,26,21,.92); }
-.rv-private.is-open .rv-view { display: none; }
+.rv-view:hover { background: rgba(35,26,21,.92); color: #fff; }

@@ -1,6 +1,7 @@
 import { Inline, Lines, Rich, type Block, type RichValue } from '@/lib/rich';
 import { pictureSize, pictureSrc, type Picture } from '@/lib/image';
 import { GalleryFilterBar, GalleryPhotos } from '@/components/gallery';
+import type { BlockData } from './index';
 
 /* Heroes, galleries and legal pages. Original markup and class names. */
 
@@ -84,6 +85,6 @@ export function GalleryFilters({ b }: { b: GalleryFiltersBlock }) {
 }
 
 export type GalleryGridBlock = { _type: 'galleryGrid'; _key: string; photos?: (Picture & { _key: string })[] };
-export function GalleryGrid({ b }: { b: GalleryGridBlock }) {
-  return <GalleryPhotos photos={(b.photos ?? []).map((p) => ({ key: p._key, src: pictureSrc(p) ?? '', alt: p.alt ?? '', ...pictureSize(p) })).filter((p) => p.src)} />;
+export function GalleryGrid({ b, data }: { b: GalleryGridBlock; data: BlockData }) {
+  return <GalleryPhotos photos={(b.photos ?? []).map((p) => ({ key: p._key, src: pictureSrc(p) ?? '', alt: p.alt ?? '', ...pictureSize(p) })).filter((p) => p.src)} whatsapp={data.whatsappUrl} />;
 }

@@ -1,5 +1,6 @@
 import { Inline, type Block, type RichValue } from '@/lib/rich';
 import { pictureSize, pictureSrc, type Picture } from '@/lib/image';
+import { photosMessage, waLink } from '@/lib/whatsapp';
 
 /* Landing page design "care" (/lp/skin-care-clinic-in-noida): Bootstrap 5.3
    page with a before / after carousel. Markup and classes are the original
@@ -255,8 +256,11 @@ export function CareConcernsBlock({ b }: { b: CareConcerns }) {
   );
 }
 
-export type CareTestimonials = { _type: 'careTestimonials'; _key: string; eyebrow?: string; title?: string; text?: string; images?: (Picture & { _key: string })[] };
+// The clinic's WhatsApp number used on this page (its own WhatsApp buttons use the same one).
+const CARE_WHATSAPP = 'https://wa.me/918595856844';
+export type CareTestimonials = { _type: 'careTestimonials'; _key: string; eyebrow?: string; title?: string; text?: string; whatsappUrl?: string; images?: (Picture & { _key: string })[] };
 export function CareTestimonialsBlock({ b }: { b: CareTestimonials }) {
+  const viewHref = waLink(b.whatsappUrl ?? CARE_WHATSAPP, photosMessage('skin, hair and laser treatment')) ?? '#';
   return (
     <section className="section-space" id="testimonials">
       <div className="container">
@@ -275,7 +279,9 @@ export function CareTestimonialsBlock({ b }: { b: CareTestimonials }) {
                   <div className="item" key={p._key}>
                     <div className="testimonial-slide rv-private">
                       <Img p={p} />
-                      <button type="button" className="rv-view" aria-label="View this patient photo (blurred for privacy)">View</button>
+                      <a className="rv-view" href={viewHref} target="_blank" rel="noopener" aria-label="View these photos on WhatsApp">
+                        View
+                      </a>
                     </div>
                   </div>
                 ))}

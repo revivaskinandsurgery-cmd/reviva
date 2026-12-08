@@ -1,6 +1,7 @@
 import { createElement, type CSSProperties, type ReactNode } from 'react';
 import { Inline, Lines, Rich, type Block, type MarkRenderers, type RichValue } from '@/lib/rich';
 import { pictureSize, pictureSrc, type Picture } from '@/lib/image';
+import { photosMessage, waLink } from '@/lib/whatsapp';
 import { ClinicFaqList, ClinicBookingForm } from './clinic-client';
 
 /* Landing page design "clinic" (/lp/skin-clinic-in-noida). Markup, classes
@@ -330,6 +331,8 @@ function Compare({ b }: { b: ClinicCompare }) {
 
 export type ClinicResults = { _type: 'clinicResults'; _key: string; tag?: string; title?: RichValue; sub?: RichValue; images?: (Picture & { _key: string })[]; buttonLabel?: string; buttonHref?: string };
 function Results({ b }: { b: ClinicResults }) {
+  // The photos are blurred; "View" opens WhatsApp (same number as the page's own WhatsApp button).
+  const viewHref = waLink(b.buttonHref, photosMessage('skin, hair and laser treatment'));
   return (
     <section className="section-alt" style={PAD}>
       <SectionHead h={b} />
@@ -337,7 +340,11 @@ function Results({ b }: { b: ClinicResults }) {
         {(b.images ?? []).map((p) => (
           <div className="ba-card rv-private" key={p._key}>
             <Img p={p} loading="lazy" />
-            <button type="button" className="rv-view" aria-label="View this patient photo (blurred for privacy)">View</button>
+            {viewHref ? (
+              <a className="rv-view" href={viewHref} target="_blank" rel="noopener" aria-label="View these photos on WhatsApp">
+                View
+              </a>
+            ) : null}
           </div>
         ))}
       </div>

@@ -36,12 +36,15 @@ function SectionHead({ h, marks, tagClass = 'section-tag' }: { h: Head; marks?: 
   );
 }
 
+/* The clinic's real logo (same file as the main site header). */
+const LOGO_SRC = '/assets/images/Reviva_logo_.webp';
+
 export type ClinicNav = { _type: 'clinicNav'; _key: string; brand?: string; brandSub?: string; callLabel?: string; callHref?: string; waLabel?: string; waHref?: string };
 function Nav({ b }: { b: ClinicNav }) {
   return (
     <nav className="nav">
       <div className="nav-logo">
-        {b.brand} <span>{b.brandSub}</span>
+        <img className="nav-logo-img" src={LOGO_SRC} alt={`${b.brand ?? ''} ${b.brandSub ?? ''}`.trim() || 'Reviva Skin & Surgery Clinic'} width={160} height={49} />
       </div>
       <div className="nav-ctas">
         <a href={b.callHref} className="btn btn-call">
@@ -365,9 +368,11 @@ function Testimonials({ b }: { b: ClinicTestimonials }) {
           <div className="testimonial-card" key={x._key}>
             <div className="testi-stars">{x.stars}</div>
             <p className="testi-text">{x.text}</p>
-            <div className="testi-keywords">
-              <Line value={x.keywords} />
-            </div>
+            {x.keywords?.length ? (
+              <div className="testi-keywords">
+                <Line value={x.keywords} />
+              </div>
+            ) : null}
             <div className="testi-author">
               <div className="testi-avatar" style={{ background: x.color }}>
                 {x.initials}
@@ -529,7 +534,7 @@ function Footer({ b }: { b: ClinicFooter }) {
       <div className="footer-grid">
         <div>
           <div className="footer-logo">
-            {b.brand} <span>{b.brandSub}</span>
+            <img className="footer-logo-img" src={LOGO_SRC} alt={`${b.brand ?? ''} ${b.brandSub ?? ''}`.trim() || 'Reviva Skin & Surgery Clinic'} width={160} height={49} loading="lazy" />
           </div>
           <div className="footer-desc">{b.description}</div>
           <div className="footer-btns">

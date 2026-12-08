@@ -59,6 +59,21 @@
 
   .nav-logo span { color: var(--gold); }
 
+  /* The real logo is gold on transparent: it sits on a dark chip so it stays readable on the white bar. */
+  .nav-logo-img {
+    display: block;
+    height: 44px;
+    width: auto;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: #2d1a2e;
+  }
+  .footer-logo-img {
+    display: block;
+    height: 52px;
+    width: auto;
+  }
+
   .nav-ctas {
     display: flex;
     gap: 10px;
@@ -1000,6 +1015,7 @@
     }
     .hero-img-wrap { display: none; }
     .nav-logo { font-size: 16px; }
+    .nav-logo-img { height: 36px; padding: 5px 10px; border-radius: 8px; }
     .nav-ctas .btn { font-size: 10px; padding: 6px 10px; }
     .doctor-img { width: 100%; height: 240px; }
     .reviews-bar { flex-direction: column; gap: 20px; }

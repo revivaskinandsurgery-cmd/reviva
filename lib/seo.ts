@@ -15,7 +15,7 @@ export const plainText = (blocks?: RichValue) =>
     .trim();
 
 /** The doctor, named exactly as on the site (Site Settings and the pages use this name only). */
-export const DOCTOR_NAME = 'Dr. Aarushi Tyagi';
+export const DOCTOR_NAME = 'Dr. Aarushi Kaushik Tyagi';
 export const doctorId = (site: string) => `${site}/#dr-aarushi-tyagi`;
 
 export const clinicId = (site: string, name: string) => `${site}/#${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;

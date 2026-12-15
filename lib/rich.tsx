@@ -8,7 +8,7 @@ import { pictureSize, pictureSrc, type Picture } from './image';
    scripts/lib/html-to-rich.mjs. */
 
 export type Span = { _type: 'span'; _key: string; text: string; marks?: string[] };
-export type MarkDef = { _key: string; _type: 'link'; href?: string; newTab?: boolean };
+export type MarkDef = { _key: string; _type: 'link' | 'textColor'; href?: string; newTab?: boolean; color?: string; custom?: string };
 export type Block = {
   _type: 'block';
   _key: string;
@@ -61,6 +61,10 @@ export function Inline({ block, marks }: { block: Pick<Block, 'children' | 'mark
     if (DECORATOR[mark]) return createElement(DECORATOR[mark][0], { key, className: DECORATOR[mark][1] }, children);
     const d = defs.get(mark);
     if (!d) return children;
+    if (d._type === 'textColor') {
+      const c = d.custom?.trim() || d.color;
+      return c && /^#[0-9a-fA-F]{3,8}$/.test(c) ? createElement('span', { key, style: { color: c } }, children) : children;
+    }
     return createElement('a', { key, href: d.href ?? '', ...(d.newTab ? { target: '_blank', rel: 'noopener' } : {}) }, children);
   };
 

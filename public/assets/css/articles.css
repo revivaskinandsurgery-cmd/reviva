@@ -2226,6 +2226,21 @@
 }
 
 
+/* The page's single h1 is rendered as h2: only the colour is fixed, size stays as it was. */
+.dermatologist-hero h2 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #fff;
+}
+
+/* Sanity's "Gold" highlight inside the hero heading */
+.dermatologist-hero h1 span,
+.dermatologist-hero h2 span {
+    color: #d5a54a;
+}
+
+
 /* GENERAL SECTIONS */
 
 .dermatologist-section {

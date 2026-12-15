@@ -60,6 +60,37 @@ const linkAnnotation = defineArrayMember({
   ],
 });
 
+/* Pick a colour for the selected words: a ready colour, or any hex code. */
+const colourAnnotation = defineArrayMember({
+  name: 'textColor',
+  title: 'Text colour',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'color',
+      title: 'Colour',
+      type: 'string',
+      options: {
+        layout: 'radio',
+        list: [
+          { title: 'White', value: '#ffffff' },
+          { title: 'Gold', value: '#d5a54a' },
+          { title: 'Cream', value: '#efe6db' },
+          { title: 'Dark brown', value: '#342820' },
+          { title: 'Black', value: '#000000' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'custom',
+      title: 'Or any other colour (hex code, e.g. #ff0000)',
+      description: 'If filled, this is used instead of the colour above.',
+      type: 'string',
+      validation: (r) => r.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, { name: 'hex colour' }).warning('Use a hex code like #ff0000'),
+    }),
+  ],
+});
+
 /* One line of text with optional gold words (titles, card texts...). */
 export const textLine = defineType({
   name: 'textLine',
@@ -72,7 +103,7 @@ export const textLine = defineType({
       lists: [],
       marks: {
         decorators: [goldDecorator, { title: 'Bold', value: 'strong' }, { title: 'Italic', value: 'em' }],
-        annotations: [linkAnnotation],
+        annotations: [linkAnnotation, colourAnnotation],
       },
     }),
   ],
@@ -142,7 +173,7 @@ export const richText = defineType({
           goldDecorator,
           nameDecorator,
         ],
-        annotations: [linkAnnotation],
+        annotations: [linkAnnotation, colourAnnotation],
       },
     }),
     defineArrayMember({ type: 'figure' }),

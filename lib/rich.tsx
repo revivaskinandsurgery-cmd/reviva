@@ -88,7 +88,10 @@ export function Inline({ block, marks }: { block: Pick<Block, 'children' | 'mark
     return out;
   };
 
-  const spans = (block.children ?? []).filter((c): c is Span => c._type === 'span');
+  // White wins over Gold when both are on the same words.
+  const spans = (block.children ?? [])
+    .filter((c): c is Span => c._type === 'span')
+    .map((c) => (c.marks?.includes('white') && c.marks.includes('highlight') ? { ...c, marks: c.marks.filter((m) => m !== 'highlight') } : c));
   return <>{render(spans, 0, 'k')}</>;
 }
 

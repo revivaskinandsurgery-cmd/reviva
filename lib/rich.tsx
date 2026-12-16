@@ -58,6 +58,7 @@ export function Inline({ block, marks }: { block: Pick<Block, 'children' | 'mark
   const wrap = (mark: string, children: ReactNode, key: string): ReactNode => {
     const custom = marks?.[mark];
     if (custom) return custom(children, key);
+    if (mark === 'white') return createElement('span', { key, style: { color: '#fff' } }, children);
     if (DECORATOR[mark]) return createElement(DECORATOR[mark][0], { key, className: DECORATOR[mark][1] }, children);
     const d = defs.get(mark);
     if (!d) return children;

@@ -60,44 +60,13 @@ const linkAnnotation = defineArrayMember({
   ],
 });
 
-/* Pick a colour for the selected words: a ready colour, or any hex code. */
-const colourAnnotation = defineArrayMember({
-  name: 'textColor',
-  title: 'Text colour',
-  type: 'object',
-  components: {
-    /* Show the chosen colour inside the editor too (it wins over the Gold style). */
-    annotation: ({ value, children }: { value: object; children?: ReactNode }) => {
-      const v = value as { color?: string; custom?: string };
-      const c = v.custom?.trim() || v.color;
-      return createElement('span', { style: c && /^#[0-9a-fA-F]{3,8}$/.test(c) ? { color: c, textDecoration: 'underline dotted' } : undefined }, children);
-    },
-  },
-  fields: [
-    defineField({
-      name: 'color',
-      title: 'Colour',
-      type: 'string',
-      options: {
-        layout: 'radio',
-        list: [
-          { title: 'White', value: '#ffffff' },
-          { title: 'Gold', value: '#d5a54a' },
-          { title: 'Cream', value: '#efe6db' },
-          { title: 'Dark brown', value: '#342820' },
-          { title: 'Black', value: '#000000' },
-        ],
-      },
-    }),
-    defineField({
-      name: 'custom',
-      title: 'Or any other colour (hex code, e.g. #ff0000)',
-      description: 'If filled, this is used instead of the colour above.',
-      type: 'string',
-      validation: (r) => r.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, { name: 'hex colour' }).warning('Use a hex code like #ff0000'),
-    }),
-  ],
-});
+/* White words, for headings on dark backgrounds. Same idea as Gold: select, click "White". */
+export const whiteDecorator = {
+  title: 'White',
+  value: 'white',
+  icon: () => createElement('span', { style: { color: '#fff', background: '#555', borderRadius: 3, padding: '0 3px', fontWeight: 700, fontSize: 12 } }, 'White'),
+  component: ({ children }: { children?: ReactNode }) => createElement('span', { style: { color: '#fff' } }, children),
+};
 
 /* One line of text with optional gold words (titles, card texts...). */
 export const textLine = defineType({
@@ -110,8 +79,8 @@ export const textLine = defineType({
       styles: [{ title: 'Normal', value: 'normal' }],
       lists: [],
       marks: {
-        decorators: [goldDecorator, { title: 'Bold', value: 'strong' }, { title: 'Italic', value: 'em' }],
-        annotations: [linkAnnotation, colourAnnotation],
+        decorators: [goldDecorator, whiteDecorator, { title: 'Bold', value: 'strong' }, { title: 'Italic', value: 'em' }],
+        annotations: [linkAnnotation],
       },
     }),
   ],
@@ -179,9 +148,10 @@ export const richText = defineType({
           { title: 'Italic', value: 'em' },
           { title: 'Underline', value: 'underline' },
           goldDecorator,
+          whiteDecorator,
           nameDecorator,
         ],
-        annotations: [linkAnnotation, colourAnnotation],
+        annotations: [linkAnnotation],
       },
     }),
     defineArrayMember({ type: 'figure' }),

@@ -33,6 +33,9 @@ const DECORATOR: Record<string, [string, string?]> = {
   nameHighlight: ['span', 'highlight-name'],
 };
 
+/** One-click colour marks in the editor (Gold is "highlight", coloured by the site's CSS). */
+const COLOURS: Record<string, string> = { white: '#ffffff', cream: '#efe6db', brown: '#342820', black: '#000000' };
+
 /** Block styles -> element + class (the old site's paragraph variants). */
 export const STYLE_TAG: Record<string, { tag: string; className?: string }> = {
   normal: { tag: 'p' },
@@ -58,7 +61,7 @@ export function Inline({ block, marks }: { block: Pick<Block, 'children' | 'mark
   const wrap = (mark: string, children: ReactNode, key: string): ReactNode => {
     const custom = marks?.[mark];
     if (custom) return custom(children, key);
-    if (mark === 'white') return createElement('span', { key, style: { color: '#fff' } }, children);
+    if (COLOURS[mark]) return createElement('span', { key, style: { color: COLOURS[mark] } }, children);
     if (DECORATOR[mark]) return createElement(DECORATOR[mark][0], { key, className: DECORATOR[mark][1] }, children);
     const d = defs.get(mark);
     if (!d) return children;
@@ -88,10 +91,14 @@ export function Inline({ block, marks }: { block: Pick<Block, 'children' | 'mark
     return out;
   };
 
-  // White wins over Gold when both are on the same words.
+  // Words get one colour: if several are on (Gold + White...), the last one clicked wins.
+  const isColour = (m: string) => m === 'highlight' || m in COLOURS;
   const spans = (block.children ?? [])
     .filter((c): c is Span => c._type === 'span')
-    .map((c) => (c.marks?.includes('white') && c.marks.includes('highlight') ? { ...c, marks: c.marks.filter((m) => m !== 'highlight') } : c));
+    .map((c) => {
+      const cols = (c.marks ?? []).filter(isColour);
+      return cols.length > 1 ? { ...c, marks: (c.marks ?? []).filter((m) => !isColour(m) || m === cols[cols.length - 1]) } : c;
+    });
   return <>{render(spans, 0, 'k')}</>;
 }
 

@@ -60,13 +60,19 @@ const linkAnnotation = defineArrayMember({
   ],
 });
 
-/* White words, for headings on dark backgrounds. Same idea as Gold: select, click "White". */
-export const whiteDecorator = {
-  title: 'White',
-  value: 'white',
-  icon: () => createElement('span', { style: { color: '#fff', background: '#555', borderRadius: 3, padding: '0 3px', fontWeight: 700, fontSize: 12 } }, 'White'),
-  component: ({ children }: { children?: ReactNode }) => createElement('span', { style: { color: '#fff' } }, children),
-};
+/* One-click colour buttons next to Gold: select words, click the colour.
+   Keep one colour per words (turn the old one off first). */
+const colourDecorator = (title: string, value: string, hex: string, label = title) => ({
+  title,
+  value,
+  icon: () => createElement('span', { style: { color: hex, background: hex === '#ffffff' || hex === '#efe6db' ? '#555' : '#ddd', borderRadius: 3, padding: '0 3px', fontWeight: 700, fontSize: 12 } }, label),
+  component: ({ children }: { children?: ReactNode }) => createElement('span', { style: { color: hex } }, children),
+});
+export const whiteDecorator = colourDecorator('White', 'white', '#ffffff');
+export const creamDecorator = colourDecorator('Cream', 'cream', '#efe6db');
+export const brownDecorator = colourDecorator('Dark brown', 'brown', '#342820', 'Brown');
+export const blackDecorator = colourDecorator('Black', 'black', '#000000');
+const colourDecorators = [goldDecorator, whiteDecorator, creamDecorator, brownDecorator, blackDecorator];
 
 /* One line of text with optional gold words (titles, card texts...). */
 export const textLine = defineType({
@@ -79,7 +85,7 @@ export const textLine = defineType({
       styles: [{ title: 'Normal', value: 'normal' }],
       lists: [],
       marks: {
-        decorators: [goldDecorator, whiteDecorator, { title: 'Bold', value: 'strong' }, { title: 'Italic', value: 'em' }],
+        decorators: [...colourDecorators, { title: 'Bold', value: 'strong' }, { title: 'Italic', value: 'em' }],
         annotations: [linkAnnotation],
       },
     }),
@@ -147,8 +153,7 @@ export const richText = defineType({
           { title: 'Bold', value: 'strong' },
           { title: 'Italic', value: 'em' },
           { title: 'Underline', value: 'underline' },
-          goldDecorator,
-          whiteDecorator,
+          ...colourDecorators,
           nameDecorator,
         ],
         annotations: [linkAnnotation],

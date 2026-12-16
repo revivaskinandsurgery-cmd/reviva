@@ -1,4 +1,5 @@
 import { createElement, type ReactNode } from 'react';
+import { ColourInput } from '../components/ColourInput';
 import { defineArrayMember, defineField, defineType, type ArrayOptions } from 'sanity';
 import { BlockContentIcon } from '@sanity/icons/BlockContent';
 import { ImageIcon } from '@sanity/icons/Image';
@@ -79,6 +80,7 @@ export const textLine = defineType({
   name: 'textLine',
   title: 'Text',
   type: 'array',
+  components: { input: ColourInput as never }, // portable-text input
   of: [
     defineArrayMember({
       type: 'block',
@@ -130,6 +132,7 @@ export const richText = defineType({
   name: 'richText',
   title: 'Text',
   type: 'array',
+  components: { input: ColourInput as never }, // portable-text input
   of: [
     defineArrayMember({
       type: 'block',

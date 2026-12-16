@@ -65,6 +65,14 @@ const colourAnnotation = defineArrayMember({
   name: 'textColor',
   title: 'Text colour',
   type: 'object',
+  components: {
+    /* Show the chosen colour inside the editor too (it wins over the Gold style). */
+    annotation: ({ value, children }: { value: object; children?: ReactNode }) => {
+      const v = value as { color?: string; custom?: string };
+      const c = v.custom?.trim() || v.color;
+      return createElement('span', { style: c && /^#[0-9a-fA-F]{3,8}$/.test(c) ? { color: c, textDecoration: 'underline dotted' } : undefined }, children);
+    },
+  },
   fields: [
     defineField({
       name: 'color',

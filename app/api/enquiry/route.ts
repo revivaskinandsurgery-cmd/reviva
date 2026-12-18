@@ -85,17 +85,19 @@ export async function POST(req: NextRequest) {
   let phone = asciiDigits(field('phone')).replace(/\D/g, '');
   if (phone.length > 10) phone = phone.slice(-10); // strip leading 91 / 0
 
-  const looksHuman = wantsJson && Number(field('fill_seconds')) >= 3;
   const errors: string[] = [];
   if (name.length < 2) errors.push('Please enter your name.');
   if (!/^\d{10}$/.test(phone)) errors.push('Please enter a valid 10-digit mobile number.');
-  if (errors.length && !(honeypot && !looksHuman)) return respond(false, errors.join(' '));
+  if (errors.length && !(honeypot && !wantsJson)) return respond(false, errors.join(' '));
 
   // Bots and keyboard-mash are saved with status "spam" (shown under Enquiries →
   // Spam, never emailed) and answered as if it worked.
-  // Browser autofill sometimes fills the hidden field for a real patient. Such a send is let through when it came from the website form, took 3+ seconds to fill (a person typing) and looks normal; a bot fills it instantly.
+  // Nothing sent from the website's own form is ever hidden as spam just for the trap field: browser autofill can fill it for a real
+  // patient. Such an enquiry stays "new" (and is emailed) with a "check" note. Only clear junk (random letters etc.), or a post that
+  // did not come from the website form (a bot posting straight to this address), is hidden as spam.
   const junk = junkReason(name, field('email', 190), field('message', 4000), wantsJson);
-  const spamReason = junk ?? (honeypot && !looksHuman ? 'hidden trap field filled (bot)' : null);
+  const spamReason = junk ?? (honeypot && !wantsJson ? 'hidden trap field filled (bot)' : null);
+  const checkNote = !spamReason && honeypot ? 'Check: a hidden field was filled (could be browser autofill). Looks like a real enquiry.' : undefined;
   if (spamReason) console.warn('Enquiry marked spam:', spamReason, '|', name, '|', phone);
 
   const doc = {
@@ -106,7 +108,7 @@ export async function POST(req: NextRequest) {
     concern: field('concern', 190) || undefined,
     message: field('message', 4000) || undefined,
     status: spamReason ? 'spam' : 'new',
-    spamReason: spamReason ?? undefined,
+    spamReason: spamReason ?? checkNote,
     sourcePage: field('source_page') || req.headers.get('referer') || undefined,
     tracking: Object.fromEntries(TRACKING.map((k) => [k, field(k) || undefined])),
     // Who sent it (to tell real patients from bots later). Stored only; it does not change what is marked spam.
@@ -140,6 +142,7 @@ export async function POST(req: NextRequest) {
   if (to && process.env.RESEND_API_KEY) {
     const body = [
       'New enquiry from the website',
+      checkNote ?? '',
       '',
       `Name    : ${name}`,
       `Phone   : ${phone}`,
@@ -156,7 +159,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         from: process.env.LEAD_EMAIL_FROM || 'Reviva Website <onboarding@resend.dev>',
         to: to.split(',').map((s) => s.trim()),
-        subject: `New enquiry: ${name} (${phone})`,
+        subject: `${checkNote ? '[Check] ' : ''}New enquiry: ${name} (${phone})`,
         text: body,
       }),
     }).catch((e) => console.error('Enquiry email failed', e));

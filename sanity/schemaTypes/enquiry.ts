@@ -38,7 +38,7 @@ export const enquiry = defineType({
       group: 'lead',
       description: 'Call outcome, appointment details… Never shown on the website.',
     }),
-    defineField({ name: 'spamReason', title: 'Why marked spam', type: 'string', readOnly: true, group: 'lead', hidden: ({ document }) => !document?.spamReason }),
+    defineField({ name: 'spamReason', title: 'Spam / check note', type: 'string', readOnly: true, group: 'lead', hidden: ({ document }) => !document?.spamReason }),
     defineField({ name: 'submittedAt', type: 'datetime', readOnly: true, group: 'lead' }),
     defineField({ name: 'sourcePage', title: 'Source page', type: 'string', readOnly: true, group: 'tracking' }),
     defineField({

@@ -76,10 +76,8 @@ export async function POST(req: NextRequest) {
   const honeypot = Boolean(field('hp_site') || field('website'));
 
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
-  if (rateLimited(ip)) {
-    console.warn('Enquiry dropped: rate limit', ip);
-    return respond(true, 'Thank you.');
-  }
+  // Many sends from one address in an hour: still saved (never dropped, people on a mobile network share an address), just tagged.
+  const tooMany = rateLimited(ip);
 
   const name = field('full_name', 120) || field('name', 120);
   let phone = asciiDigits(field('phone')).replace(/\D/g, '');
@@ -96,7 +94,7 @@ export async function POST(req: NextRequest) {
   // patient. Such an enquiry stays "new" (and is emailed) with a "check" note. Only clear junk (random letters etc.), or a post that
   // did not come from the website form (a bot posting straight to this address), is hidden as spam.
   const junk = junkReason(name, field('email', 190), field('message', 4000), wantsJson);
-  const spamReason = junk ?? (honeypot && !wantsJson ? 'hidden trap field filled (bot)' : null);
+  const spamReason = junk ?? (honeypot && !wantsJson ? 'hidden trap field filled (bot)' : null) ?? (tooMany ? 'many sends from one address in an hour (could still be real: check)' : null);
   const checkNote = !spamReason && honeypot ? 'Check: a hidden field was filled (could be browser autofill). Looks like a real enquiry.' : undefined;
   if (spamReason) console.warn('Enquiry marked spam:', spamReason, '|', name, '|', phone);
 

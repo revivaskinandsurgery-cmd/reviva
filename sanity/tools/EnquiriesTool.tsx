@@ -102,7 +102,7 @@ export function EnquiriesTool() {
       const st = e.status ?? 'new';
       if (filter === 'followup') {
         if (!e.followUpOn || new Date(e.followUpOn) > now || st === 'closed' || st === 'booked') return false;
-      } else if (filter === 'all' ? st === 'spam' : st !== filter) return false;
+      } else if (filter !== 'all' && st !== filter) return false; // "All" shows everything; spam only carries a "Spam" tag
       if (!term) return true;
       return [e.name, e.phone, e.email, e.concern, e.message].some((v) => v?.toLowerCase().includes(term));
     });

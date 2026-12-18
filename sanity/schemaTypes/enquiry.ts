@@ -52,7 +52,8 @@ export const enquiry = defineType({
     }),
     defineField({
       name: 'connection',
-      title: 'Sender details',
+      title: 'Sender details (click to open)',
+      options: { collapsible: true, collapsed: true },
       description: 'Saved automatically to help tell real patients from bots. Not shown on the website.',
       type: 'object',
       readOnly: true,

@@ -3,16 +3,6 @@ import type { SiteSettings } from '@/lib/types';
 
 const PHONE_ICON = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2Z';
 
-/* Rolls the copyright year over on 1 January without a redeploy (carried over
-   from the static footer). */
-const YEAR_SCRIPT = `(function () {
-  var el = document.getElementById('rv-year');
-  if (!el) return;
-  var now   = new Date().getFullYear();
-  var baked = parseInt(el.textContent, 10);
-  if (now > baked) { el.textContent = now; }
-})();`;
-
 export default function Footer({ s }: { s: SiteSettings }) {
   return (
     <footer className="rv-footer">
@@ -105,7 +95,10 @@ export default function Footer({ s }: { s: SiteSettings }) {
 
         <div className="rv-footer__bottom">
           <p className="rv-footer__copy">
-            © <span id="rv-year">{new Date().getFullYear()}</span> {s.copyright}
+            © {new Date().getFullYear()} · Managed by{' '}
+            <a href="https://genesisvirtue.com/" target="_blank" rel="noopener">genesisvirtue</a>
+            {' '}and optimised by{' '}
+            <a href="https://hyperlocalseoai.com/" target="_blank" rel="noopener">hyperlocal</a>
           </p>
           <ul className="rv-footer__legal">
             {s.legal.map((l) => (
@@ -115,7 +108,6 @@ export default function Footer({ s }: { s: SiteSettings }) {
         </div>
       </div>
 
-      <script dangerouslySetInnerHTML={{ __html: YEAR_SCRIPT }} />
     </footer>
   );
 }

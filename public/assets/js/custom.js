@@ -404,6 +404,16 @@
     });
   });
 
+  // Result of sending: shown under the button (a browser alert() popup put people off).
+  function formStatus(form, ok, text) {
+    var box = form.querySelector('.form-status');
+    if (!box) { window.alert(text); return; }
+    box.textContent = text;
+    box.className = 'form-status ' + (ok ? 'ok' : 'err');
+    box.hidden = false;
+    if (box.scrollIntoView) { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  }
+
   $$('form.contact-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -418,6 +428,7 @@
       } catch (err) { /* ignore */ }
 
       if (button) { button.disabled = true; }
+      var shown = form.querySelector('.form-status'); if (shown) { shown.hidden = true; }
       fetch('/api/enquiry', {
         method: 'POST',
         body: data,
@@ -429,14 +440,14 @@
         .then(function (r) {
           if (r.ok) {
             track('generate_lead', { form: 'contact' });
-            window.alert(r.message || 'Thank you! We will call you shortly.');
+            formStatus(form, true, r.message || 'Thank you! We will call you shortly.');
             form.reset();
           } else {
-            window.alert(r.message || 'Something went wrong. Please call us instead.');
+            formStatus(form, false, r.message || 'Something went wrong. Please call us instead.');
           }
         })
         .catch(function () {
-          window.alert('Could not send your request. Please check your connection or call us.');
+          formStatus(form, false, 'Could not send your request. Please check your connection or call us.');
         })
         .then(function () {
           if (button) { button.disabled = false; }

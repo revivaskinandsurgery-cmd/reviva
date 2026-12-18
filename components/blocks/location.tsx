@@ -9,7 +9,9 @@ const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(28
 
 export function LocationDetails({ l, clinicName }: { l: Location; clinicName: string }) {
   const hours = (l.hours ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
-  const map = l.latitude != null && l.longitude != null ? `https://www.google.com/maps?q=${l.latitude},${l.longitude}&z=16&output=embed` : null;
+  // Search by clinic name + address so the map shows the Google listing (name, rating, pin); the coordinates only centre the map.
+  const place = encodeURIComponent(`${clinicName}, ${l.address}`);
+  const map = l.latitude != null && l.longitude != null ? `https://www.google.com/maps?q=${place}&ll=${l.latitude},${l.longitude}&z=17&output=embed` : null;
   return (
     <section className="rv-loc" aria-labelledby="clinic-visit" style={wrap}>
       <div style={grid}>

@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { Inline, Rich, type Block, type RichValue } from '@/lib/rich';
 import { pictureSize, pictureSrc, type Picture } from '@/lib/image';
+import { HomeSlot } from '@/components/HomeShowcase';
 
 /* Long-form treatment / clinic pages (Home article, About, Acne, HIFU...).
    An article is a list of sections; each section has an optional small
@@ -32,6 +33,7 @@ export type ArticleItem =
   | { _type: 'articleMedia'; _key: string; design?: Design & { imageClass?: string; textClass?: string }; picture?: Picture; body?: RichValue }
   | { _type: 'articleList'; _key: string; design?: Design; items?: { _key: string; text?: RichValue }[] }
   | { _type: 'articleImage'; _key: string; design?: Design; picture?: Picture }
+  | { _type: 'articleSlot'; _key: string; slot?: string } // photo blocks added to the Home page by code (components/HomeShowcase.tsx)
   | { _type: 'articleButton'; _key: string; design?: Design & { wrapTag?: string; wrapClass?: string }; label?: RichValue; href?: string; newTab?: boolean }
   | {
       _type: 'articleCallout';
@@ -62,6 +64,8 @@ function Item({ it }: { it: ArticleItem }) {
   switch (it._type) {
     case 'articleText':
       return <Rich value={it.body} />;
+    case 'articleSlot':
+      return <HomeSlot slot={it.slot} />;
     case 'articleBox':
       return createElement(it.design?.tag ?? 'div', { className: it.design?.className }, <Rich value={it.body} />);
     case 'articleCards': {

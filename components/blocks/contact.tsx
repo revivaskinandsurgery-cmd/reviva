@@ -29,29 +29,20 @@ export function ContactSection({ b }: { b: ContactSectionBlock }) {
             </div>
             <div className="form-group full">
               <label>{l.name}</label>
-              <input type="text" name="full_name" required />
+              <input type="text" name="full_name" placeholder="Your name" autoComplete="name" required />
             </div>
             <div className="form-group full">
               <label>{l.phone}</label>
-              <input type="tel" name="phone" inputMode="numeric" autoComplete="tel-national" pattern="[0-9]{10}" title="Enter a 10-digit mobile number" required />
-            </div>
-            <div className="form-group full">
-              <label>{l.concern}</label>
-              <select name="concern">
-                {(b.concerns ?? []).map((c) => (
-                  <option value={c} key={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
+              <input type="tel" name="phone" inputMode="numeric" placeholder="10-digit mobile number" autoComplete="tel-national" pattern="[0-9]{10}" title="Enter a 10-digit mobile number" required />
             </div>
             <div className="form-group full">
               <label>{l.message}</label>
-              <textarea rows={5} name="message" required></textarea>
+              <textarea rows={3} name="message" placeholder="Which treatment or question do you have? Best time to call? (optional)"></textarea>
             </div>
             <button type="submit" className="submit-btn">
               {b.buttonLabel}
             </button>
+            <p className="form-status" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
         <div className="contact-info">

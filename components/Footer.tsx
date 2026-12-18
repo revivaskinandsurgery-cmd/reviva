@@ -98,7 +98,7 @@ export default function Footer({ s }: { s: SiteSettings }) {
             © {new Date().getFullYear()} · Managed by{' '}
             <a href="https://genesisvirtue.com/" target="_blank" rel="noopener">genesisvirtue</a>
             {' '}and optimised by{' '}
-            <a href="https://hyperlocalseoai.com/" target="_blank" rel="noopener">hyperlocal</a>
+            <a href="https://hyperlocalseoai.com/" target="_blank" rel="noopener">hyperlocalseoai</a>
           </p>
           <ul className="rv-footer__legal">
             {s.legal.map((l) => (

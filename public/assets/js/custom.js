@@ -414,12 +414,20 @@
     if (box.scrollIntoView) { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   }
 
+  var pageOpenedAt = Date.now();
   $$('form.contact-form').forEach(function (form) {
+    // Seconds between the first keystroke/tap in the form and sending it: a person needs several, a script sends at once.
+    var startedAt = 0;
+    function started() { if (!startedAt) { startedAt = Date.now(); } }
+    form.addEventListener('focusin', started);
+    form.addEventListener('input', started);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var button = form.querySelector('[type="submit"], button:not([type])');
       var data = new FormData(form);
       data.append('source_page', window.location.pathname);
+      data.append('fill_seconds', startedAt ? String(Math.round((Date.now() - startedAt) / 1000)) : '');
+      data.append('page_seconds', String(Math.round((Date.now() - pageOpenedAt) / 1000)));
       try {
         TRACKING.concat(['landing_page', 'referrer']).forEach(function (k) {
           var v = sessionStorage.getItem('rv_' + k);

@@ -40,6 +40,15 @@ function junkReason(name: string, email: string, message: string) {
   return null;
 }
 
+const safeDecode = (v: string | null) => {
+  if (!v) return undefined;
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return v;
+  }
+};
+
 export async function GET(req: NextRequest) {
   return NextResponse.redirect(new URL('/contact', req.url), 303);
 }
@@ -95,6 +104,18 @@ export async function POST(req: NextRequest) {
     spamReason: spamReason ?? undefined,
     sourcePage: field('source_page') || req.headers.get('referer') || undefined,
     tracking: Object.fromEntries(TRACKING.map((k) => [k, field(k) || undefined])),
+    // Who sent it (to tell real patients from bots later). Stored only; it does not change what is marked spam.
+    connection: {
+      ip: ip === 'unknown' ? undefined : ip,
+      country: req.headers.get('x-vercel-ip-country') || undefined,
+      region: req.headers.get('x-vercel-ip-country-region') || undefined,
+      city: safeDecode(req.headers.get('x-vercel-ip-city')),
+      userAgent: (req.headers.get('user-agent') ?? '').slice(0, 300) || undefined,
+      language: (req.headers.get('accept-language') ?? '').slice(0, 80) || undefined,
+      sentByFormScript: wantsJson,
+      fillSeconds: field('fill_seconds') || undefined,
+      pageSeconds: field('page_seconds') || undefined,
+    },
     submittedAt: new Date().toISOString(),
   };
 

@@ -85,14 +85,17 @@ export async function POST(req: NextRequest) {
   let phone = asciiDigits(field('phone')).replace(/\D/g, '');
   if (phone.length > 10) phone = phone.slice(-10); // strip leading 91 / 0
 
+  const looksHuman = wantsJson && Number(field('fill_seconds')) >= 3;
   const errors: string[] = [];
   if (name.length < 2) errors.push('Please enter your name.');
   if (!/^\d{10}$/.test(phone)) errors.push('Please enter a valid 10-digit mobile number.');
-  if (errors.length && !honeypot) return respond(false, errors.join(' '));
+  if (errors.length && !(honeypot && !looksHuman)) return respond(false, errors.join(' '));
 
   // Bots and keyboard-mash are saved with status "spam" (shown under Enquiries →
   // Spam, never emailed) and answered as if it worked.
-  const spamReason = honeypot ? 'hidden trap field filled (bot)' : junkReason(name, field('email', 190), field('message', 4000), wantsJson);
+  // Browser autofill sometimes fills the hidden field for a real patient. Such a send is let through when it came from the website form, took 3+ seconds to fill (a person typing) and looks normal; a bot fills it instantly.
+  const junk = junkReason(name, field('email', 190), field('message', 4000), wantsJson);
+  const spamReason = junk ?? (honeypot && !looksHuman ? 'hidden trap field filled (bot)' : null);
   if (spamReason) console.warn('Enquiry marked spam:', spamReason, '|', name, '|', phone);
 
   const doc = {

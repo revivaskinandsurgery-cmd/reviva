@@ -31,15 +31,9 @@ export function ContactSection({ b }: { b: ContactSectionBlock }) {
               <label>{l.name}</label>
               <input type="text" name="full_name" required />
             </div>
-            <div className="form-row">
-              <div className="form-group">
-                <label>{l.phone}</label>
-                <input type="tel" name="phone" inputMode="numeric" autoComplete="tel-national" pattern="[0-9]{10}" title="Enter a 10-digit mobile number" required />
-              </div>
-              <div className="form-group">
-                <label>{l.email}</label>
-                <input type="email" name="email" required />
-              </div>
+            <div className="form-group full">
+              <label>{l.phone}</label>
+              <input type="tel" name="phone" inputMode="numeric" autoComplete="tel-national" pattern="[0-9]{10}" title="Enter a 10-digit mobile number" required />
             </div>
             <div className="form-group full">
               <label>{l.concern}</label>

@@ -32,7 +32,9 @@ const asciiDigits = (s: string) =>
 
 /* Obvious keyboard-mash only; ordinary names and sentences never match.
    Returns why it looks automated, or null. */
-function junkReason(name: string, email: string, message: string) {
+function junkReason(name: string, email: string, message: string, viaFormScript: boolean) {
+  // A link in the message that did not come through the website's own form script: bots post straight to this address.
+  if (!viaFormScript && /https?:\/\/|www\.|\b(?:t|wa)\.me\//i.test(message)) return 'link in message, not sent from the website form (bot)';
   const midCaps = name.slice(1).replace(/[^A-Z]/g, '').length;
   if (!/\s/.test(name) && name.length >= 15 && midCaps >= 3) return 'name looks random';
   if (/[A-Za-z]{20,}/.test(message)) return 'message has a 20+ letter "word"';
@@ -90,7 +92,7 @@ export async function POST(req: NextRequest) {
 
   // Bots and keyboard-mash are saved with status "spam" (shown under Enquiries →
   // Spam, never emailed) and answered as if it worked.
-  const spamReason = honeypot ? 'hidden trap field filled (bot)' : junkReason(name, field('email', 190), field('message', 4000));
+  const spamReason = honeypot ? 'hidden trap field filled (bot)' : junkReason(name, field('email', 190), field('message', 4000), wantsJson);
   if (spamReason) console.warn('Enquiry marked spam:', spamReason, '|', name, '|', phone);
 
   const doc = {

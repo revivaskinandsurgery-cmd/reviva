@@ -2,35 +2,35 @@
 
 import { useEffect, useState } from 'react';
 
-/* Christmas offer: a picture shown once per visit when a page loads, and gone
+/* Christmas offer: a picture shown when someone arrives from outside or refreshes the page (not when they click a link to another
+   page of the site), and gone
    by itself after 25 December (Indian time). Delete this file and its line in
    app/[[...path]]/page.tsx when it is no longer needed. */
 
 const ENDS_AT = Date.parse('2026-12-26T00:00:00+05:30'); // the end of 25 December
-const KEY = 'rv_offer_xmas26';
+// True when the visitor arrived from outside the site (Google, WhatsApp, typed address) or pressed refresh.
+function freshVisit() {
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (nav?.type === 'reload') return true;
+  if (nav?.type === 'back_forward') return false;
+  try {
+    return !document.referrer || new URL(document.referrer).origin !== window.location.origin;
+  } catch {
+    return true;
+  }
+}
 
 export function OfferPopup() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (Date.now() >= ENDS_AT) return;
-    try {
-      if (sessionStorage.getItem(KEY) === '1') return;
-    } catch {
-      /* storage blocked: it may show again, which is fine */
-    }
+    if (!freshVisit()) return;
     const t = setTimeout(() => setOpen(true), 600);
     return () => clearTimeout(t);
   }, []);
 
-  const close = () => {
-    setOpen(false);
-    try {
-      sessionStorage.setItem(KEY, '1');
-    } catch {
-      /* ignore */
-    }
-  };
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;

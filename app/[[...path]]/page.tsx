@@ -4,6 +4,7 @@ import { Blocks, WhatsAppButton } from '@/components/blocks';
 import { PostView, RelatedPosts } from '@/components/blog';
 import { LocationDetails } from '@/components/blocks/location';
 import { ScrollForm } from '@/components/ScrollForm';
+import { OfferPopup } from '@/components/OfferPopup';
 import { withHomeSlots } from '@/components/HomeShowcase';
 
 /* The body between the shared header and footer: a blog post, or a page's
@@ -59,6 +60,7 @@ export default async function SitePage({ params }: PageProps<'/[[...path]]'>) {
       {place ? <LocationDetails l={place} clinicName={settings.clinicName} /> : null}
       {attached ? <RelatedPosts b={{ _type: 'relatedPosts', _key: 'auto', heading: 'Related articles' }} posts={posts} pageId={doc._id} /> : null}
       <ScrollForm auto={doc.path === '/'} />
+      <OfferPopup />
       {doc.whatsapp !== false ? <WhatsAppButton href={place ? `https://wa.me/${place.phoneTel.replace(/\D/g, '')}` : settings.whatsappUrl} /> : null}
     </div>
   );
